@@ -1,0 +1,12 @@
+<!-- Sky Places · Motionmart · Sky pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Put sky-places.js next to this file. Works in any page, no build step. -->
+<div id="sky-places"></div>
+
+<script type="module">
+  import { createSkyPlaces } from './sky-places.js';
+
+  const el = document.getElementById('sky-places');
+  const api = createSkyPlaces(el, { onOpen: (p) => console.log(p.name) });
+  // api.destroy() removes it again.
+  // Recolor (default #7cc4ff): set --sky-accent and --sky-ink on any parent.
+</script>

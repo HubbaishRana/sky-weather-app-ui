@@ -1,0 +1,12 @@
+<!-- Sky Sun · Motionmart · Sky pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Put sky-sun.js next to this file. Works in any page, no build step. -->
+<div id="sky-sun"></div>
+
+<script type="module">
+  import { createSkySun } from './sky-sun.js';
+
+  const el = document.getElementById('sky-sun');
+  const api = createSkySun(el, { onTime: (h) => console.log(h) });
+  // api.destroy() removes it again.
+  // Recolor (default #7cc4ff): set --sky-accent and --sky-ink on any parent.
+</script>

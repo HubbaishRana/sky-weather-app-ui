@@ -1,0 +1,12 @@
+<!-- Sky Welcome · Motionmart · Sky pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Put sky-welcome.js next to this file. Works in any page, no build step. -->
+<div id="sky-welcome"></div>
+
+<script type="module">
+  import { createSkyWelcome } from './sky-welcome.js';
+
+  const el = document.getElementById('sky-welcome');
+  const api = createSkyWelcome(el, { onLocate: () => {} });
+  // api.destroy() removes it again.
+  // Recolor (default #7cc4ff): set --sky-accent and --sky-ink on any parent.
+</script>

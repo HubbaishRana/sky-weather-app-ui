@@ -1,0 +1,19 @@
+/*! Sky · Tailwind CSS theme · Motionmart · © 2026 Motionmart. MIT License. */
+/* Tailwind CSS v4. Import this file once, after Tailwind, in your global CSS:
+ *   @import "tailwindcss";
+ *   @import "./sky.css";
+ * The pack colours become Tailwind colours (bg-sky-accent, text-sky-ink, border-sky-accent/40 ...),
+ * and changing them here recolours every Sky component as well.
+ * Tailwind CSS v3: keep only the :root block with the hex values, and add
+ *   colors: { 'sky-accent': 'var(--sky-accent)', 'sky-ink': 'var(--sky-ink)' } to theme.extend in tailwind.config. */
+@theme {
+  --color-sky-accent: #7cc4ff;
+  --color-sky-ink: #04182b;
+}
+
+@layer base {
+  :root {
+    --sky-accent: var(--color-sky-accent);
+    --sky-ink: var(--color-sky-ink);
+  }
+}

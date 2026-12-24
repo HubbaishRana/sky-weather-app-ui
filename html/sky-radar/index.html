@@ -1,0 +1,12 @@
+<!-- Sky Radar · Motionmart · Sky pack · © 2026 Motionmart. No resale or redistribution. -->
+<!-- Put sky-radar.js next to this file. Works in any page, no build step. -->
+<div id="sky-radar"></div>
+
+<script type="module">
+  import { createSkyRadar } from './sky-radar.js';
+
+  const el = document.getElementById('sky-radar');
+  const api = createSkyRadar(el, { onTime: (m) => console.log(m) });
+  // api.destroy() removes it again.
+  // Recolor (default #7cc4ff): set --sky-accent and --sky-ink on any parent.
+</script>
