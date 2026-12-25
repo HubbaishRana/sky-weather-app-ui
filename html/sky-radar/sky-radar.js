@@ -16,8 +16,6 @@ const CSS = `
 .mmsr__hd small{font-size:12.5px;font-weight:600;color:var(--mmsk-a)}
 .mmsr__hd h2{margin:3px 0 0;font-size:22px;font-weight:400;letter-spacing:-.015em}
 .mmsr__pin{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgb(255 255 255/.22),0 2px 8px rgb(0 0 0/.4)}
-.mmsr__pin::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid #fff;opacity:0;animation:mmsr-ping 2.4s ease-out infinite}
-@keyframes mmsr-ping{from{transform:scale(.4);opacity:.8}to{transform:scale(1.6);opacity:0}}
 .mmsr__ctl{position:absolute;left:var(--g);right:var(--g);bottom:96px;padding:12px var(--p) 12px}
 .mmsr__row{display:flex;align-items:center;gap:12px}
 .mmsr__play{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--mmsk-a);color:var(--mmsk-ink);display:grid;place-items:center;cursor:pointer}
@@ -477,7 +475,7 @@ function createSkyRadar(host, opts = {}) {
   }
   const small = root.querySelector(".mmsr__hd small");
   const h2 = root.querySelector(".mmsr__hd h2");
-  small.textContent = opts.place ?? "Lisbon \xB7 Alfama";
+  small.textContent = opts.place ?? "Lisbon, Alfama";
   h2.textContent = start < 0 ? "No rain for the next two hours" : start === 0 ? "Raining now" : `Rain starts in ${start}\xA0min${stopAt > 0 ? `, for about ${stopAt - start}\xA0min` : ""}`;
   const time = root.querySelector(".mmsr__time");
   const fill = time.querySelector("b");

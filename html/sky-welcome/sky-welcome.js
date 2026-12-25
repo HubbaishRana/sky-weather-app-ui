@@ -39,7 +39,7 @@ function injectCss() {
 const STEPS = [
   { h: "Weather that looks like outside.", p: "The sky on your screen is the sky over your street, hour by hour.", hour: 6.6, cond: "clear" },
   { h: "Scrub the day with your thumb.", p: "Slide through the hours and watch the rain pass and the sun set.", hour: 19.2, cond: "clear" },
-  { h: "Know before the rain.", p: "A quiet nudge twenty minutes before it starts, never more than you need.", hour: 15, cond: "rain" },
+  { h: "Know before the rain.", p: "A gentle nudge twenty minutes before it starts, never more than you need.", hour: 15, cond: "rain" },
   { h: "Where are you?", p: "Your location stays on this phone. We only use it to fetch your forecast.", hour: 21.5, cond: "clear" }
 ];
 const SKY_KEYS = [

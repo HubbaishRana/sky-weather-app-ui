@@ -440,7 +440,7 @@ function createSkyToday(host, opts = {}) {
   root.innerHTML = `<canvas class="mmsk__sky" aria-hidden="true"></canvas><div class="mmsk__shade"></div>
     ${skyBar()}
     <section class="mmskt__top" aria-live="polite"><div class="mmskt__place"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11zm0-8.6a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z"/></svg><span></span></div>
-      <div class="mmskt__when"></div><div class="mmskt__temp mmsk__thin"><span></span><sup>\xB0</sup></div><div class="mmskt__cond"></div><div class="mmskt__hl">High ${hi}\xB0 \xB7 Low ${lo}\xB0</div></section>
+      <div class="mmskt__when"></div><div class="mmskt__temp mmsk__thin"><span></span><sup>\xB0</sup></div><div class="mmskt__cond"></div><div class="mmskt__hl">High ${hi}\xB0, Low ${lo}\xB0</div></section>
     <p class="mmskt__say"></p>
     <section class="mmskt__card mmsk__glass" aria-label="Hour by hour"><div class="mmskt__head mmsk__mh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Hourly forecast</span><button class="mmskt__now" type="button">Back to now</button></div>
       <div class="mmskt__sw"><div class="mmskt__mark" aria-hidden="true"></div><div class="mmskt__strip mmsk__fx" tabindex="0" role="listbox" aria-label="Hours"></div></div>
@@ -479,7 +479,7 @@ function createSkyToday(host, opts = {}) {
     });
     tempEl.textContent = String(h.temp);
     condEl.innerHTML = `${skyCondIcon(h.cond, h.h, 22)}<span>${SKY_WORD[h.cond]}</span>`;
-    whenEl.textContent = i === now ? `Now \xB7 ${(/* @__PURE__ */ new Date()).toLocaleDateString("en-GB", { weekday: "long" })}` : `At ${pad(h.h)}`;
+    whenEl.textContent = i === now ? `Now, ${(/* @__PURE__ */ new Date()).toLocaleDateString("en-GB", { weekday: "long" })}` : `At ${pad(h.h)}`;
     sayEl.textContent = SAY[h.cond];
     stat("f").textContent = `${h.temp - (h.wind > 20 ? 2 : 0)}\xB0`;
     stat("r").textContent = `${h.rain}%`;

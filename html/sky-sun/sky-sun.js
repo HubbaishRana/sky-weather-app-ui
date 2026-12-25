@@ -52,7 +52,7 @@ function moonSvg(lit, waxing) {
   const rx = Math.abs(k) * r;
   const side = waxing ? 1 : 0;
   const d = `M${cx} ${cy - r}A${r} ${r} 0 0 ${side} ${cx} ${cy + r}A${rx} ${r} 0 0 ${k > 0 ? 1 - side : side} ${cx} ${cy - r}Z`;
-  return `<svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="mmsn-m" cx=".4" cy=".35"><stop offset="0" stop-color="#fbf8ef"/><stop offset="1" stop-color="#cfd3dc"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="rgb(255 255 255/.08)"/><path d="${d}" fill="url(#mmsn-m)"/><g fill="rgb(120 128 145/.28)"><circle cx="30" cy="28" r="5"/><circle cx="46" cy="46" r="7"/><circle cx="44" cy="24" r="3"/></g></svg>`;
+  return `<svg viewBox="0 0 76 76" aria-hidden="true"><defs><radialGradient id="mmsn-m" cx=".4" cy=".35"><stop offset="0" stop-color="#f8f8f6"/><stop offset="1" stop-color="#cfd3dc"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="rgb(255 255 255/.08)"/><path d="${d}" fill="url(#mmsn-m)"/><g fill="rgb(120 128 145/.28)"><circle cx="30" cy="28" r="5"/><circle cx="46" cy="46" r="7"/><circle cx="44" cy="24" r="3"/></g></svg>`;
 }
 const SKY_KEYS = [
   [0, "#070b1a", "#141c33"],
@@ -466,7 +466,7 @@ function createSkySun(host, opts = {}) {
       <text class="mmsn__t" x="${pos(set).x + 8}" y="${base + 22}" text-anchor="middle">${clock(set)}</text><text class="mmsn__s" x="${pos(set).x + 8}" y="${base + 35}" text-anchor="middle">SUNSET</text>
       <g class="mmsn__sun" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="${a0}" aria-valuemax="${a1}"><circle r="20"/><circle r="11"/></g></svg>
       <div class="mmsn__key" aria-hidden="true"><span><i class="g"></i>Golden hour</span><span><i class="b"></i>Blue hour</span></div><div class="mmsn__now" aria-live="polite"><b></b><span></span></div></section>
-    <section class="mmsn__moon mmsk__glass">${moonSvg(moon.lit, moon.waxing)}<div><b>${moon.waxing ? "Waxing" : "Waning"} gibbous \xB7 ${Math.round(moon.lit * 100)}%</b><p>Moonrise ${moon.rise} \xB7 moonset ${moon.set}</p><p>Full moon in 3 days</p></div></section></div>
+    <section class="mmsn__moon mmsk__glass">${moonSvg(moon.lit, moon.waxing)}<div><b>${moon.waxing ? "Waxing" : "Waning"} gibbous, ${Math.round(moon.lit * 100)}%</b><p>Moonrise ${moon.rise}, moonset ${moon.set}</p><p>Full moon in 3 days</p></div></section></div>
     ${skyTabs(0)}`;
   host.append(root);
   const sky = skyScene(root.querySelector("canvas"), { hour: now, cond: "clear", glass: false, clouds: 4, sun: false });
@@ -487,7 +487,7 @@ function createSkySun(host, opts = {}) {
       lastMin = min;
       nowB.textContent = clock(T.x);
       const toSet = set - T.x;
-      nowS.textContent = `${phase(T.x)}${T.x > rise && T.x < set ? ` \xB7 sunset in ${Math.floor(toSet)}\xA0h ${Math.round(toSet % 1 * 60)}\xA0min` : ""}`;
+      nowS.textContent = `${phase(T.x)}${T.x > rise && T.x < set ? `, sunset in ${Math.floor(toSet)}\xA0h ${Math.round(toSet % 1 * 60)}\xA0min` : ""}`;
       sun.setAttribute("aria-valuenow", T.x.toFixed(2));
       sun.setAttribute("aria-valuetext", `${clock(T.x)}, ${phase(T.x)}`);
       opts.onTime?.(T.x);

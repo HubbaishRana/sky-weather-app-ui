@@ -477,7 +477,7 @@ export function createSkyAlert(host: HTMLElement, opts: SkyAlertOptions = {}): S
   root.style.setProperty('--mmska-c', COLORS[level]);
   root.innerHTML = `<canvas class="mmsk__sky" aria-hidden="true"></canvas><div class="mmsk__shade"></div>
     ${skyBar()}
-    <header class="mmska__hd" role="alert"><span class="mmska__badge">${skyIcon('storm', 15)}${level[0]!.toUpperCase() + level.slice(1)} warning</span><h2>${opts.title ?? 'Thunderstorms this morning'}</h2><p>Lisbon and the Tejo estuary · issued 07:40</p></header>
+    <header class="mmska__hd" role="alert"><span class="mmska__badge">${skyIcon('storm', 15)}${level[0]!.toUpperCase() + level.slice(1)} warning</span><h2>${opts.title ?? 'Thunderstorms this morning'}</h2><p>Lisbon and the Tejo estuary, issued 07:40</p></header>
     <section class="mmska__card mmsk__glass"><div class="mmska__win"><span>From <b>${pad(from)}</b></span><span>Until <b>${pad(to)}</b></span></div>
       <div class="mmska__line" aria-hidden="true"><i style="left:${(((from - span0) / span) * 100).toFixed(1)}%;right:${(((span1 - to) / span) * 100).toFixed(1)}%"></i><em style="left:${(((now - span0) / span) * 100).toFixed(1)}%"></em></div>
       ${skyAxis(Array.from({ length: span + 1 }, (_, i) => [i / span, String(span0 + i).padStart(2, '0')] as [number, string]))}

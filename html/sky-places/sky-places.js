@@ -449,7 +449,7 @@ function createSkyPlaces(host, opts = {}) {
     const li = document.createElement("li");
     li.className = "mmsp2__item";
     const h = local(p);
-    li.innerHTML = `<div><button class="mmsp2__card" type="button" aria-expanded="false"><canvas aria-hidden="true"></canvas><span><b>${p.name}</b><small>${clock(h)} \xB7 ${SKY_WORD[p.cond]}</small></span><strong>${p.temp}\xB0</strong><em>H ${p.hi}\xB0  L ${p.lo}\xB0 \xB7 ${p.country}</em></button></div>`;
+    li.innerHTML = `<div><button class="mmsp2__card" type="button" aria-expanded="false"><canvas aria-hidden="true"></canvas><span><b>${p.name}</b><small>${clock(h)}, ${SKY_WORD[p.cond]}</small></span><strong>${p.temp}\xB0</strong><em>H ${p.hi}\xB0  L ${p.lo}\xB0, ${p.country}</em></button></div>`;
     const btn = li.querySelector("button");
     btn.setAttribute("aria-label", `${p.name}, ${p.country}. ${clock(h)} there, ${p.temp} degrees, ${SKY_WORD[p.cond]}. High ${p.hi}, low ${p.lo}.`);
     const sky = skyScene(li.querySelector("canvas"), { hour: h, cond: p.cond, intensity: 0.8, glass: false, clouds: 4 });
